@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.bouncebuster/email-verification",
+  "title": "BounceBuster Email Verification",
+  "description": "Clean and verify CSV or Excel email lists locally. Returns counts, not the addresses.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.bouncebuster.app/mcp",
+  "repository": {
+    "url": "https://github.com/Oldharlem/bouncebuster-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://www.bouncebuster.app/apple-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Oldharlem/bouncebuster-mcp/releases/download/v1.0.0/bouncebuster-mcp.mcpb",
+      "fileSha256": "5cc71c060fa1d7a39f6606368168e5b76c54322915a05bc2ae4dcdfef6f129f5",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
