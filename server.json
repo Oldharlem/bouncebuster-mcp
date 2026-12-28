@@ -3,7 +3,7 @@
   "name": "app.bouncebuster/email-verification",
   "title": "BounceBuster Email Verification",
   "description": "Clean and verify CSV or Excel email lists locally. Returns counts, not the addresses.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://www.bouncebuster.app/mcp",
   "repository": {
     "url": "https://github.com/Oldharlem/bouncebuster-mcp",
@@ -21,8 +21,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/Oldharlem/bouncebuster-mcp/releases/download/v1.0.1/bouncebuster-mcp.mcpb",
-      "fileSha256": "47081a52f7496c619ee7317b6f2d91f8c0d44c5e3058eb20b2bd1d7ffd359762",
+      "identifier": "https://github.com/Oldharlem/bouncebuster-mcp/releases/download/v1.0.2/bouncebuster-mcp.mcpb",
+      "fileSha256": "0c41284d1f549e3a0ea80a9e1a68ff4f4061b6a58556085a74a43ee4f91f998e",
       "transport": {
         "type": "stdio"
       }

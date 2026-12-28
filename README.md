@@ -1,6 +1,6 @@
 # BounceBuster: local email verification MCP server
 
-Clean and verify an email list from your AI assistant, without pasting it into the chat. Claude, Codex, Cursor or another MCP client gives it the path of a CSV or Excel file. It checks every address on your own computer, writes a clean copy next to the original, and answers with counts. **It never passes the addresses in the list to the model or to a validation vendor.**
+Clean and verify an email list from your AI assistant, without pasting it into the chat. Claude, Codex, Cursor or another MCP client gives it the path of a CSV or Excel file. It checks the addresses in the email column on your own computer, writes a clean copy next to the original, and answers with counts. **It never passes the addresses in the list to the model or to a validation vendor.**
 
 - Checks format, domain, MX records and the mailbox (SMTP, straight to the recipient's own mail server, no email sent)
 - Reads `.csv`, `.xlsx` and `.xls`. The original file is never changed
@@ -132,7 +132,7 @@ More to ask:
 
 | Tool | What it does |
 | --- | --- |
-| `clean_list` | Checks every address in a file and writes the cleaned copy |
+| `clean_list` | Checks each unique address in the email column and writes the cleaned copy |
 | `inspect_list` | Rows, columns and number of unique addresses. Checks nothing |
 | `get_clean_status` | Follows a long list until it is done |
 | `check_emails` | Checks up to 50 addresses typed in the chat, and says per address whether the mailbox is confirmed |
@@ -153,11 +153,11 @@ The cloud servers work in the browser versions of ChatGPT and Claude, and some a
 ## Files
 
 - The cleaned CSV is your own file minus the invalid rows. Only UTF-16 files change encoding, to UTF-8.
-- The removed list has two columns, the address and the reason. Your other columns are only in the original.
+- The cleaned copy keeps your other columns. The removed list has two, the address and the reason.
 - If a cell holds several addresses, each one is checked. The row goes only if all of them are invalid.
 - The server checks one column. If several look like email columns, it asks which one.
 - If there is a title above the column names, or a row the server can't read right, it asks you to fix that first.
-- If an address is in the wrong column, the server names every such row. Fix them, or tell the assistant they are right as they are, and it goes on (`accept_rows`).
+- If an address seems to be in the wrong column, the server stops and names the rows. Fix them, or tell the assistant they are right as they are, and it goes on (`accept_rows`).
 - From `.xlsx` or `.xls` you get the first visible sheet as a new `.xlsx`, with values but no formulas, styling or merged cells. If other sheets hold something too, the answer says so.
 - Addresses with an accent before the @ (`josé@example.com`) count as an invalid format, also when the mailbox exists.
 - Each address is checked once. Repeated rows of a valid address stay.
