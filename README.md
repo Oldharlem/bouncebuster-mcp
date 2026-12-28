@@ -8,7 +8,7 @@ Clean and verify an email list from your AI assistant, without pasting it into t
 - macOS 11+ (Apple Silicon and Intel) and Windows 10+, signed. No Linux build
 - Registry name: `app.bouncebuster/email-verification`
 
-Prefer a window over a chat? The [BounceBuster desktop app](https://www.bouncebuster.app/downloads) also checks format, domain, MX and mailbox, and shares the license. Version 2.4.0 is stricter about unusual notations: it calls an address with an apostrophe invalid, this server doesn't.
+Prefer a window over a chat? The [BounceBuster desktop app](https://www.bouncebuster.app/downloads) also checks format, domain, MX and mailbox, and shares the license. Version 2.4.0 calls an address with an apostrophe invalid. This server doesn't.
 
 Documentation: <https://www.bouncebuster.app/mcp>
 
@@ -63,7 +63,7 @@ It shares its MCP settings with Codex, so the command above covers both. Without
 ```json
 {
   "mcpServers": {
-    "bouncebuster": { "command": "/Users/you/.local/bin/bouncebuster-mcp" }
+    "bouncebuster": { "type": "stdio", "command": "/Users/you/.local/bin/bouncebuster-mcp" }
   }
 }
 ```
@@ -155,8 +155,9 @@ The cloud servers work in the browser versions of ChatGPT and Claude, and some a
 - The cleaned CSV is your own file minus the invalid rows. Only UTF-16 files change encoding, to UTF-8.
 - The removed list has two columns, the address and the reason. Your other columns are only in the original.
 - If a cell holds several addresses, each one is checked. The row goes only if all of them are invalid.
-- If more than one column holds addresses, the server asks which one to check.
+- The server checks one column. If several look like email columns, it asks which one.
 - If there is a title above the column names, or a row the server can't read right, it asks you to fix that first.
+- If an address is in the wrong column, the server names every such row. Fix them, or tell the assistant they are right as they are, and it goes on (`accept_rows`).
 - From `.xlsx` or `.xls` you get the first visible sheet as a new `.xlsx`, with values but no formulas, styling or merged cells. If other sheets hold something too, the answer says so.
 - Addresses with an accent before the @ (`josé@example.com`) count as an invalid format, also when the mailbox exists.
 - Each address is checked once. Repeated rows of a valid address stay.
