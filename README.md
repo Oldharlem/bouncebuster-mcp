@@ -1,3 +1,5 @@
+<img src="https://www.bouncebuster.app/icon.svg" width="72" height="72" alt="BounceBuster logo">
+
 # BounceBuster: local email verification MCP server
 
 Clean and verify an email list from your AI assistant, without pasting it into the chat. Claude, Codex, Cursor or another MCP client gives it the path of a CSV or Excel file. It checks the addresses in the email column on your own computer, writes a clean copy next to the original, and answers with counts. **It never passes the addresses in the list to the model or to a validation vendor.**

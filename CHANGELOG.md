@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- The current BounceBuster logo. The Claude Desktop extension still had the old one.
+- The server sends its logo along, for clients that show one next to the server name.
+
 ## 1.0.2
 
 - Rows with the address in the wrong column could still be removed when they were a tenth of the list or more. In a list of ten contacts, one row is enough. The server now stops and names them.
