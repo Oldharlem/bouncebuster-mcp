@@ -10,7 +10,7 @@ Clean and verify an email list from your AI assistant, without pasting it into t
 - macOS 11+ (Apple Silicon and Intel) and Windows 10+, signed. No Linux build
 - Registry name: `app.bouncebuster/email-verification`
 
-Prefer a window over a chat? The [BounceBuster desktop app](https://www.bouncebuster.app/downloads) also checks format, domain, MX and mailbox, and shares the license. Version 2.4.0 calls an address with an apostrophe invalid. This server doesn't.
+Prefer a window over a chat? The [BounceBuster desktop app](https://www.bouncebuster.app/downloads) also checks format, domain, MX and mailbox, and shares the license.
 
 Documentation: <https://www.bouncebuster.app/mcp>
 
@@ -139,7 +139,34 @@ More to ask:
 | `get_clean_status` | Follows a long list until it is done |
 | `check_emails` | Checks up to 50 addresses typed in the chat, and says per address whether the mailbox is confirmed |
 | `license_status` | Checks left this month |
+| `proxy_status` | Tests the optional proxy, or explains how to set one up |
 | `activate_license` | Turns on unlimited checks with a license key |
+
+## Port 25 blocked? Use a proxy
+
+Skip this if `mailbox_check` says `ran`. Many home networks, and some offices, block outgoing port 25, which the mailbox check needs. The result then says `blocked` and you get the format and DNS checks only. Try another network first. If that doesn't help, the mailbox check can go through a SOCKS5 proxy that allows port 25. This is optional and off by default.
+
+1. Get such a proxy. [Proxy25](https://proxy25.com/) sells them for this purpose. We have no ties to them, and any other SOCKS5 proxy that allows port 25 should work too. Ask for the host, port, username and password, and which HELO name and sender address to use.
+2. Give the details to BounceBuster, not to the assistant:
+   - **Claude Desktop:** Settings, Extensions, BounceBuster. Fill in the proxy as `socks5://user:password@host:port`, and the HELO name and sender address below it.
+   - **Other clients:** set `BOUNCEBUSTER_PROXY` to that address, and `BOUNCEBUSTER_PROXY_HELO` and `BOUNCEBUSTER_PROXY_FROM` to the HELO name and sender address, as environment variables of the server.
+   - **With the desktop app:** version 2.5.0 and later have the same fields in Settings, and this server uses them too.
+3. Restart the client and ask: *Does my BounceBuster proxy work?*
+
+In Claude Code, for example:
+
+```sh
+claude mcp remove --scope user bouncebuster
+claude mcp add --scope user bouncebuster \
+  -e BOUNCEBUSTER_PROXY='socks5://user:password@host:port' \
+  -e BOUNCEBUSTER_PROXY_HELO=mail.example.com \
+  -e BOUNCEBUSTER_PROXY_FROM=check@example.com \
+  -- ~/.local/bin/bouncebuster-mcp
+```
+
+In a password inside the address, write `@` as `%40`, `:` as `%3A` and `%` as `%25`.
+
+The proxy provider can read every address it is asked about, because mail servers are asked without encryption. If the proxy fails, the server never connects without it: the result says `proxy_failed` and what is wrong.
 
 ## Compared with cloud email verification MCP servers
 
@@ -165,19 +192,19 @@ The cloud servers work in the browser versions of ChatGPT and Claude, and some a
 - Each address is checked once. Repeated rows of a valid address stay.
 - Full and disabled mailboxes are removed too. The reason says which, so you can put full ones back.
 - Closing the client stops the check. The files are written at the very end.
-- Quit the desktop app before a run or an activation. Version 2.4.0 and older keep their own copy of the license and the monthly count while open, and can write it over the new one.
+- Is the desktop app version 2.4.0 or older? Quit it before a run or an activation. Those versions keep their own copy of the license and the monthly count while open, and can write it over the new one.
 
 ## Limits
 
 - Catch-all domains accept every address, so their mailboxes can't be confirmed. They are kept and counted, not marked.
-- The mailbox check needs outgoing port 25. Many home networks block it. The other checks still run and the result says so.
+- The mailbox check needs outgoing port 25. Many home networks block it. The other checks still run and the result says so. A [proxy](#port-25-blocked-use-a-proxy) gets around it.
 - Some large mail providers refuse to answer home connections. Those addresses are kept and counted as unclear.
 - No detection of disposable addresses, role addresses or spam traps.
 - It runs where the file is. ChatGPT in the browser can't start it. Claude in the browser needs Claude Desktop open on the same computer, and we haven't tested that.
 
 ## Privacy policy
 
-DNS lookups contain the domain only. The mailbox check sends an address to the mail server that hosts it, and to nobody else. Set `mailbox_check: false` to stop at DNS. Before a run it also connects to a Google, a Microsoft and a Yahoo mail server to see whether port 25 is open. They get no address. No analytics. See the full [privacy policy](https://www.bouncebuster.app/privacy).
+DNS lookups contain the domain only. The mailbox check sends an address to the mail server that hosts it, and to nobody else unless you set up a proxy. The proxy provider can then read it too. Set `mailbox_check: false` to stop at DNS. Before a run it also connects to a Google, a Microsoft and a Yahoo mail server to see whether port 25 is open. They get no address. With a proxy it does the same through the proxy. No analytics. See the full [privacy policy](https://www.bouncebuster.app/privacy).
 
 An agent with access to your files can still open the list itself. The server tells it not to. To be sure, deny it read access to that folder.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- The mailbox check can go through your own SOCKS5 proxy, for networks that block port 25. Optional and off by default. See [Port 25 blocked?](README.md#port-25-blocked-use-a-proxy) for the setup.
+- New tool `proxy_status`: tests that proxy, or explains how to set one up. It never returns the address or the login.
+- `mailbox_check` can have the status `proxy_failed`, and then says what is wrong. The server never connects without the proxy instead.
+
 ## 1.0.3
 
 - The current BounceBuster logo. The Claude Desktop extension still had the old one.
